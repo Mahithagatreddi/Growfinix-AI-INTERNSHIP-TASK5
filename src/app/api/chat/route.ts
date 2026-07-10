@@ -1,4 +1,4 @@
-import { streamText } from 'ai';
+import { streamText, UIMessage } from 'ai';
 import { google } from '@ai-sdk/google';
 
 // Allow streaming responses up to 30 seconds
@@ -15,9 +15,9 @@ export async function POST(req: Request) {
     // Ask Gemini for a streaming chat completion
     const result = streamText({
       model: google('gemini-2.5-flash'),
-      messages: messages.map((m: any) => ({
+      messages: messages.map((m: UIMessage) => ({
         role: m.role,
-        content: m.content || (m.parts ? m.parts.map((p: any) => p.text).join('') : '')
+        content: m.content || (m.parts ? m.parts.map((p: any) => p.type === 'text' ? p.text : '').join('') : '')
       })),
       system: "You are a helpful AI Assistant designed to help with frontend development tasks, writing code, and formatting markdown.",
     });

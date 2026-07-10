@@ -22,6 +22,7 @@ export default function ChatInterface() {
     
     // Add user message
     if (sendMessage) {
+       // @ts-ignore
        sendMessage({ role: 'user', content: input });
     } else {
        console.error("sendMessage not found on chatObj", Object.keys(chatObj));
