@@ -37,11 +37,11 @@ export function ChatMessage({ message }: ChatMessageProps) {
             <div className={`prose prose-sm sm:prose-base dark:prose-invert max-w-none ${isUser ? 'text-white' : 'text-foreground'}`}>
               {isUser ? (
                 <p className="whitespace-pre-wrap m-0">
-                  {message.content || (message.parts?.map(part => part.type === 'text' ? part.text : '').join('') || '')}
+                  {(message as any).content || (message.parts?.map(part => part.type === 'text' ? part.text : '').join('') || '')}
                 </p>
               ) : (
                 <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                  {message.content || (message.parts?.map(part => part.type === 'text' ? part.text : '').join('') || '')}
+                  {(message as any).content || (message.parts?.map(part => part.type === 'text' ? part.text : '').join('') || '')}
                 </ReactMarkdown>
               )}
             </div>
